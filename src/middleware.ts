@@ -4,7 +4,7 @@ import { getToken } from 'next-auth/jwt'
 import { i18nConfig } from '../i18nConfig'
 
 // Add paths that don't require authentication
-const publicPaths = ['/login']
+const publicPaths = ['/newLogin']
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
@@ -29,7 +29,7 @@ export async function middleware(request: NextRequest) {
   const token = await getToken({ req: request })
 
   // If user is authenticated and tries to access login page, redirect to home
-  if (token && pathname.includes('/login')) {
+  if (token && pathname.includes('/newLogin')) {
     const locale = pathname.split('/')[1] || 'en'
     return NextResponse.redirect(new URL(`/${locale}`, request.url))
   }
@@ -42,7 +42,7 @@ export async function middleware(request: NextRequest) {
   // Check if user is authenticated for protected routes
   if (!token) {
     const locale = pathname.split('/')[1] || 'en'
-    return NextResponse.redirect(new URL(`/${locale}/login`, request.url))
+    return NextResponse.redirect(new URL(`/${locale}/newLogin`, request.url))
   }
 
   return NextResponse.next()
