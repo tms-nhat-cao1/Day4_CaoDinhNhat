@@ -11,7 +11,7 @@ interface MainLayoutProps {
 
 function MainLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const isLoginPage = pathname.includes('/login')
+  const isLoginPage = pathname.includes('/newLogin')
   const { isOpen } = useSidebar()
 
   return (
@@ -19,7 +19,7 @@ function MainLayoutContent({ children }: { children: React.ReactNode }) {
       {!isLoginPage && <Sidebar />}
       <main
         className={cn(
-          'min-h-screen flex justify-center items-start p-4 transition-all duration-300 ease-in-out',
+          '',
           !isLoginPage && isOpen && 'ml-[285px]',
           !isLoginPage && !isOpen && 'ml-[80px]',
           !isLoginPage && 'bg-[#f7f7fa]',
